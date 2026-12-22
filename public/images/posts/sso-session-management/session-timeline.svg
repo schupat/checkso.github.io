@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="304" viewBox="0 0 880 304" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative divergence between sign-in frequency and app session</title>
+  <desc id="desc">At time zero the user signs in. After the 8-hour configured authentication interval, the next applicable identity provider request requires reauthentication. In this example the SaaS app makes no such request and permits access through its own 24-hour session.</desc>
+  <defs><style>text{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#172b40}.heading{font-size:21px;font-weight:650}.note{font-size:17px;fill:#344c64}.axis{font-size:17px;fill:#40566c}.bar{font-size:17px;font-weight:650;fill:#fff}</style></defs>
+  <rect x="1" y="1" width="878" height="302" rx="16" fill="#f3f6f9" stroke="#b6c4d2"/>
+  <text x="35" y="33" class="heading">Entra sign-in frequency: 8 hours (configured)</text>
+  <rect x="36" y="53" width="261" height="32" rx="5" fill="#356ab0"/>
+  <text x="166" y="75" text-anchor="middle" class="bar">Initial interval</text>
+  <rect x="297" y="53" width="523" height="32" rx="5" fill="#e5eaf0" stroke="#9caabb" stroke-dasharray="5 5"/>
+  <text x="558" y="75" text-anchor="middle" class="note">Reauthentication due on next applicable request</text>
+  <path d="M297 91V126M297 162V232" stroke="#a44539" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <text x="310" y="112" class="note" style="fill:#96392e">No automatic app logout at this point</text>
+  <text x="35" y="150" class="heading">App-issued session: 24 hours (example)</text>
+  <rect x="36" y="169" width="784" height="36" rx="5" fill="#35794d"/>
+  <text x="428" y="192" text-anchor="middle" class="bar">Application continues to authorize its own session</text>
+  <path d="M36 232H820M36 226v12M297 226v12M559 226v12M820 226v12" stroke="#526b85" stroke-width="1.7"/>
+  <text x="36" y="260" class="axis">0h</text><text x="297" y="260" text-anchor="middle" class="axis">8h</text><text x="559" y="260" text-anchor="middle" class="axis">16h</text><text x="820" y="260" text-anchor="end" class="axis">24h</text>
+  <text x="36" y="283" class="note">Initial sign-in</text><text x="820" y="283" text-anchor="end" class="note">App session expires</text>
+</svg>

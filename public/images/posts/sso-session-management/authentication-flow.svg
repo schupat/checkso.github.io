@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="624" viewBox="0 0 880 624" role="img" aria-labelledby="title desc">
+  <title id="title">Initial authentication versus later protected requests</title>
+  <desc id="desc">Illustrative browser-based SSO. The app directs the browser to the identity provider, which authenticates and returns a federation response. The app validates it and establishes an independent session. Later protected requests reach the app without an identity provider transaction.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#526b85"/></marker>
+    <style>text{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#172b40}.actor{font-size:21px;font-weight:650}.msg{font-size:18px;fill:#28435b}.note{font-size:17px;fill:#3e5267}.lane{stroke:#95a6b6;stroke-width:2;stroke-dasharray:6 6}.arrow{stroke:#526b85;stroke-width:2.3;fill:none;marker-end:url(#arrow)}.section{font-size:17px;font-weight:700;fill:#254d79}</style>
+  </defs>
+  <rect x="1" y="1" width="878" height="622" rx="16" fill="#f3f6f9" stroke="#b6c4d2"/>
+  <rect x="28" y="22" width="200" height="50" rx="8" fill="#fff" stroke="#9aabba"/>
+  <rect x="340" y="22" width="200" height="50" rx="8" fill="#e7f2eb" stroke="#638c74"/>
+  <rect x="652" y="22" width="200" height="50" rx="8" fill="#e6effc" stroke="#5d85ba"/>
+  <text x="128" y="53" text-anchor="middle" class="actor">Browser</text>
+  <text x="440" y="53" text-anchor="middle" class="actor">SaaS app</text>
+  <text x="752" y="53" text-anchor="middle" class="actor">Entra ID</text>
+  <path d="M128 72V603M440 72V603M752 72V603" class="lane"/>
+  <rect x="20" y="84" width="840" height="26" rx="4" fill="#dfe9f5"/>
+  <text x="34" y="103" class="section">Initial federation transaction (simplified)</text>
+  <path d="M128 143H436" class="arrow"/>
+  <text x="284" y="136" text-anchor="middle" class="msg">Open protected page</text>
+  <path d="M440 188H132" class="arrow"/>
+  <text x="284" y="181" text-anchor="middle" class="msg">Redirect to identity provider</text>
+  <path d="M128 233H748" class="arrow"/>
+  <text x="440" y="226" text-anchor="middle" class="msg">Federation authentication request</text>
+  <rect x="600" y="247" width="250" height="48" rx="6" fill="#e6effc" stroke="#5d85ba"/>
+  <text x="725" y="267" text-anchor="middle" class="note">Authenticate user</text>
+  <text x="725" y="287" text-anchor="middle" class="note">Evaluate Conditional Access</text>
+  <path d="M752 325H132" class="arrow"/>
+  <text x="440" y="318" text-anchor="middle" class="msg">Federation response via browser</text>
+  <path d="M128 368H436" class="arrow"/>
+  <text x="284" y="361" text-anchor="middle" class="msg">Deliver response to app</text>
+  <rect x="460" y="340" width="203" height="55" rx="6" fill="#e7f2eb" stroke="#638c74"/>
+  <text x="561" y="361" text-anchor="middle" class="note">Validate response</text>
+  <text x="561" y="382" text-anchor="middle" class="note">Create app session</text>
+  <path d="M440 424H132" class="arrow"/>
+  <text x="284" y="417" text-anchor="middle" class="msg">Return app-session cookie</text>
+  <rect x="20" y="450" width="840" height="26" rx="4" fill="#e0ece4"/>
+  <text x="34" y="469" class="section" style="fill:#2c6541">Later: independently managed session</text>
+  <path d="M128 516H436" class="arrow"/>
+  <text x="284" y="509" text-anchor="middle" class="msg">Protected request + cookie</text>
+  <path d="M440 565H132" class="arrow"/>
+  <text x="284" y="558" text-anchor="middle" class="msg">Protected response</text>
+  <rect x="500" y="499" width="300" height="75" rx="6" fill="#fff" stroke="#9aabba"/>
+  <text x="650" y="532" text-anchor="middle" class="note">No new federation request</text>
+  <text x="650" y="554" text-anchor="middle" class="note">No new Entra policy decision</text>
+</svg>
