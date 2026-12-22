@@ -8,6 +8,7 @@ export const SITE = {
   email: 'website@schuele.xyz',
   github: 'https://github.com/schupat',
   githubLabel: 'github.com/schupat',
+  linkedin: 'https://www.linkedin.com/in/patrick-sch%C3%BCle',
   lang: 'en',
   /** Locale used for every date shown on the site. */
   locale: 'en-US',
