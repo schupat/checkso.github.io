@@ -244,7 +244,9 @@ article h1 { font-size: clamp(1.9rem, 4.8vw, 2.5rem); line-height: 1.13; font-we
   background: var(--code-bg) !important; border: 1px solid var(--line); border-radius: 5px;
   font-family: var(--mono); font-size: 12.5px; line-height: 1.68;
 }
-:root[data-theme='terminal'] .body pre span { color: var(--shiki-dark, inherit) !important; }
+/* Der Code-Hintergrund ist in beiden Themes dunkel, also gelten immer die dunklen Shiki-Farben. */
+.body pre { color: var(--code-fg) !important; }
+.body pre span { color: var(--shiki-dark, inherit) !important; }
 
 /* Code-Block mit Kopieren-Knopf */
 .codewrap { position: relative; }
@@ -317,12 +319,15 @@ aside.note b {
   }
   .verified { gap: .35rem .9rem; }
   .copy-btn { opacity: 1; }
-  .body table { display: block; overflow-x: auto; white-space: nowrap; }
+  .body table { display: block; overflow-x: auto; }
+  .body td code { overflow-wrap: anywhere; }
 }
 
 @media print {
   header.site, footer.site, .crumb, .palette, .scrim, .copy-btn, .rel { display: none !important; }
   body { font-size: 11pt; background: #fff; color: #000; }
+  .body pre { background: #fff !important; color: #000 !important; }
+  .body pre span { color: inherit !important; }
   .body { grid-template-columns: 1fr; }
   aside.note { grid-column: 1; }
 }
